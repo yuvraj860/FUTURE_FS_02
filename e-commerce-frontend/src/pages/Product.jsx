@@ -1,3 +1,5 @@
+// src/pages/Product.jsx
+
 /* eslint-disable no-unused-vars */
 import { motion, AnimatePresence } from 'framer-motion';
 import { useEffect, useState } from 'react';
@@ -29,10 +31,10 @@ const ProductCard = ({ product }) => {
 
   return (
     <motion.div
-      className="relative bg-white rounded-2xl overflow-hidden shadow-lg border border-gray-100"
+      className="relative bg-gray-800 rounded-lg overflow-hidden border border-gray-700"
       initial={{ opacity: 0, y: 20 }}
       animate={{ opacity: 1, y: 0 }}
-      whileHover={{ y: -10, boxShadow: "0 20px 25px -5px rgba(0, 0, 0, 0.1), 0 10px 10px -5px rgba(0, 0, 0, 0.04)" }}
+      whileHover={{ y: -5 }}
       transition={{ duration: 0.3, ease: "easeOut" }}
       onHoverStart={() => setIsHovered(true)}
       onHoverEnd={() => setIsHovered(false)}
@@ -41,13 +43,13 @@ const ProductCard = ({ product }) => {
     >
       <div className="relative h-48 md:h-64 overflow-hidden">
         {/* Product Image */}
-        <div className={`bg-gray-200 border-2 border-dashed rounded-xl w-full h-full ${product.images[0]}`} >
+        <div className={`bg-gray-700 border border-gray-600 rounded-lg w-full h-full ${product.images[0]}`} >
           <img src={product.images[0]} alt={product.title} className='object-cover w-full h-full' />
         </div>
         
         {/* Category badge */}
         <motion.span 
-          className="absolute top-2 left-2 bg-indigo-100 text-indigo-800 text-xs font-semibold px-2 py-0.5 rounded"
+          className="absolute top-2 left-2 bg-indigo-500 text-white text-xs font-semibold px-2 py-0.5 rounded-md"
           initial={{ opacity: 0 }}
           animate={{ opacity: 1 }}
         >
@@ -56,12 +58,12 @@ const ProductCard = ({ product }) => {
         
         {/* Availability badge */}
         <motion.span 
-          className={`absolute top-2 right-2 text-xs font-semibold px-2 py-0.5 rounded ${
+          className={`absolute top-2 right-2 text-xs font-semibold px-2 py-0.5 rounded-md ${
             product.availability === "In Stock" 
-              ? "bg-green-100 text-green-800" 
+              ? "bg-green-500 text-white" 
               : product.availability === "Out of Stock" 
-                ? "bg-amber-100 text-amber-800" 
-                : "bg-rose-100 text-rose-800"
+                ? "bg-yellow-500 text-white" 
+                : "bg-red-500 text-white"
           }`}
           initial={{ opacity: 0 }}
           animate={{ opacity: 1 }}
@@ -73,7 +75,7 @@ const ProductCard = ({ product }) => {
         <AnimatePresence>
           {(isHovered || isTouched) && (
             <motion.button
-              className="absolute bottom-4 left-1/2 transform -translate-x-1/2 bg-indigo-600 text-white px-4 py-2 rounded-lg font-medium shadow-md"
+              className="absolute bottom-4 left-1/2 transform -translate-x-1/2 bg-indigo-500 text-white px-4 py-2 rounded-lg font-medium"
               initial={{ opacity: 0, y: 20 }}
               animate={{ opacity: 1, y: 0 }}
               exit={{ opacity: 0, y: 20 }}
@@ -88,8 +90,8 @@ const ProductCard = ({ product }) => {
       <div className="p-4">
         <div className="flex justify-between items-start">
           <div className="w-4/5">
-            <h3 className="text-base font-bold text-gray-900 line-clamp-1">{product.title}</h3>
-            <p className="mt-1 text-xs text-gray-500 line-clamp-2">{product.description}</p>
+            <h3 className="text-base font-bold text-white line-clamp-1">{product.title}</h3>
+            <p className="mt-1 text-xs text-gray-400 line-clamp-2">{product.description}</p>
           </div>
           
           <motion.div
@@ -100,7 +102,7 @@ const ProductCard = ({ product }) => {
             }}
             transition={{ type: "spring", stiffness: 500 }}
           >
-            <button className="p-1 md:p-2 rounded-full hover:bg-gray-100 text-gray-600">
+            <button className="p-1 md:p-2 rounded-full hover:bg-gray-700 text-gray-400">
               <svg xmlns="http://www.w3.org/2000/svg" className="h-4 w-4 md:h-5 md:w-5" viewBox="0 0 20 20" fill="currentColor">
                 <path fillRule="evenodd" d="M3.172 5.172a4 4 0 015.656 0L10 6.343l1.172-1.171a4 4 0 115.656 5.656L10 17.657l-6.828-6.829a4 4 0 010-5.656z" clipRule="evenodd" />
               </svg>
@@ -109,10 +111,10 @@ const ProductCard = ({ product }) => {
         </div>
         
         <div className="mt-4 flex items-center justify-between">
-          <span className="text-lg font-bold text-gray-900">${product.price.toFixed(2)}</span>
+          <span className="text-lg font-bold text-white">${product.price.toFixed(2)}</span>
           
           <motion.button
-            className="px-3 py-1.5 md:px-4 md:py-2 bg-indigo-600 text-white text-sm font-medium rounded-lg shadow hover:bg-indigo-700 disabled:opacity-50 disabled:cursor-not-allowed"
+            className="px-3 py-1.5 md:px-4 md:py-2 bg-indigo-500 text-white text-sm font-medium rounded-lg hover:bg-indigo-600 disabled:opacity-50 disabled:cursor-not-allowed"
             whileHover={{ scale: 1.05 }}
             whileTap={{ scale: 0.95 }}
             disabled={product.availability === "Out of Stock"}
@@ -197,7 +199,7 @@ const Products = () => {
   }
 
   return (
-    <div className="min-h-screen bg-gradient-to-b from-gray-50 to-gray-100 py-8 px-4 sm:px-6 lg:px-8 mt-[50px]">
+    <div className="min-h-screen bg-gray-900 py-8 px-4 sm:px-6 lg:px-8 mt-[50px]">
       <div className="max-w-7xl mx-auto">
         {/* Page Header */}
         <motion.div
@@ -206,29 +208,29 @@ const Products = () => {
           animate={{ opacity: 1, y: 0 }}
           transition={{ duration: 0.5 }}
         >
-          <h1 className="text-3xl font-extrabold text-gray-900 sm:text-4xl md:text-5xl lg:text-6xl">
+          <h1 className="text-3xl font-extrabold text-white sm:text-4xl md:text-5xl lg:text-6xl">
             Our Collection
           </h1>
-          <p className="mt-3 max-w-xl mx-auto text-lg md:text-xl text-gray-500">
+          <p className="mt-3 max-w-xl mx-auto text-lg md:text-xl text-gray-400">
             Discover products curated for quality, style, and performance
           </p>
         </motion.div>
         
         {/* Filter Bar */}
         <motion.div 
-          className="flex flex-col md:flex-row justify-between items-center mb-8 md:mb-10 p-4 md:p-5 bg-white rounded-xl shadow-md"
+          className="flex flex-col md:flex-row justify-between items-center mb-8 md:mb-10 p-4 md:p-5 bg-gray-800 rounded-lg border border-gray-700"
           initial={{ opacity: 0 }}
           animate={{ opacity: 1 }}
           transition={{ delay: 0.2 }}
         >
-          <div className="text-sm text-gray-600 mb-4 md:mb-0">
+          <div className="text-sm text-gray-400 mb-4 md:mb-0">
             Showing <span className="font-semibold">{filteredProducts?.length}</span> of <span className="font-semibold">{products.length}</span> products
           </div>
           
           <div className="flex flex-wrap gap-3 md:gap-4 w-full md:w-auto justify-center">
             <div className="relative w-full md:w-auto">
               <button 
-                className="flex items-center justify-center text-sm font-medium text-gray-700 bg-gray-100 hover:bg-gray-200 px-4 py-2 rounded-lg transition-colors w-full md:w-auto"
+                className="flex items-center justify-center text-sm font-medium text-white bg-gray-700 hover:bg-gray-600 px-4 py-2 rounded-lg transition-colors w-full md:w-auto"
                 onClick={() => setIsFilterOpen(!isFilterOpen)}
               >
                 <svg xmlns="http://www.w3.org/2000/svg" className="h-5 w-5 mr-2" viewBox="0 0 20 20" fill="currentColor">
@@ -240,7 +242,7 @@ const Products = () => {
               <AnimatePresence>
                 {isFilterOpen && (
                   <motion.div
-                    className={`absolute z-20 mt-2 bg-white rounded-lg shadow-lg p-4 ${
+                    className={`absolute z-20 mt-2 bg-gray-800 rounded-lg border border-gray-700 p-4 ${
                       isMobile ? 'left-0 right-0 mx-4' : 'right-0 w-64'
                     }`}
                     initial={{ opacity: 0, y: -10 }}
@@ -260,9 +262,9 @@ const Products = () => {
                     )}
                     
                     <div className="mb-4">
-                      <label className="block text-sm font-medium text-gray-700 mb-2">Category</label>
+                      <label className="block text-sm font-medium text-gray-300 mb-2">Category</label>
                       <select 
-                        className="w-full rounded-md border-gray-300 shadow-sm focus:border-indigo-500 focus:ring-indigo-500 text-sm"
+                        className="w-full rounded-md border-gray-600 bg-gray-700 text-white focus:border-indigo-500 focus:ring-indigo-500 text-sm"
                         value={filters?.category}
                         onChange={(e) => setFilters({...filters, category: e.target.value})}
                       >
@@ -272,9 +274,9 @@ const Products = () => {
                     </div>
                     
                     <div>
-                      <label className="block text-sm font-medium text-gray-700 mb-2">Availability</label>
+                      <label className="block text-sm font-medium text-gray-300 mb-2">Availability</label>
                       <select 
-                        className="w-full rounded-md border-gray-300 shadow-sm focus:border-indigo-500 focus:ring-indigo-500 text-sm"
+                        className="w-full rounded-md border-gray-600 bg-gray-700 text-white focus:border-indigo-500 focus:ring-indigo-500 text-sm"
                         value={filters?.availability}
                         onChange={(e) => setFilters({...filters, availability: e.target.value})}
                       >
@@ -290,7 +292,7 @@ const Products = () => {
             
             <div className="w-full md:w-auto">
               <select 
-                className="text-sm font-medium text-gray-700 bg-gray-100 hover:bg-gray-200 pl-4 pr-8 py-2 rounded-lg appearance-none transition-colors w-full md:w-auto"
+                className="text-sm font-medium text-white bg-gray-700 hover:bg-gray-600 pl-4 pr-8 py-2 rounded-lg appearance-none transition-colors w-full md:w-auto"
                 value={filters?.sort}
                 onChange={(e) => setFilters({...filters, sort: e.target.value})}
               >
@@ -332,17 +334,17 @@ const Products = () => {
             animate={{ opacity: 1 }}
             transition={{ delay: 0.4 }}
           >
-            <div className="inline-block p-4 bg-gray-100 rounded-full mb-6">
+            <div className="inline-block p-4 bg-gray-800 rounded-full mb-6 border border-gray-700">
               <svg xmlns="http://www.w3.org/2000/svg" className="h-12 w-12 text-gray-400" fill="none" viewBox="0 0 24 24" stroke="currentColor">
                 <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M9.172 16.172a4 4 0 015.656 0M9 10h.01M15 10h.01M21 12a9 9 0 11-18 0 9 9 0 0118 0z" />
               </svg>
             </div>
-            <h3 className="text-xl font-medium text-gray-900 mb-2">No products found</h3>
-            <p className="text-gray-500 max-w-md mx-auto">
+            <h3 className="text-xl font-medium text-white mb-2">No products found</h3>
+            <p className="text-gray-400 max-w-md mx-auto">
               Try adjusting your filters to find what you're looking for
             </p>
             <button 
-              className="mt-6 px-6 py-3 bg-indigo-600 text-white font-medium rounded-lg shadow hover:bg-indigo-700"
+              className="mt-6 px-6 py-3 bg-indigo-500 text-white font-medium rounded-lg hover:bg-indigo-600"
               onClick={() => setFilters({ category: 'all', availability: 'all', sort: 'featured' })}
             >
               Reset Filters

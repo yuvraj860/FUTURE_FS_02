@@ -1,3 +1,5 @@
+// src/components/Footer.jsx
+
 /* eslint-disable no-unused-vars */
 import React, { useState, useEffect, useRef, Fragment } from "react";
 import { motion } from "framer-motion";
@@ -68,160 +70,77 @@ const Footer = () => {
   }, []);
 
   return (
-    <footer className="bg-gradient-to-r from-[#FFEDD5] via-[#FDE68A] to-[#FBCFE8] text-gray-800 mt-16 rounded-t-2xl shadow-lg ">
-      <div className="max-w-7xl mx-auto px-6 py-12 grid grid-cols-1 md:grid-cols-4 gap-10">
+    <footer className="bg-gray-800 text-gray-300 mt-16 border-t border-gray-700">
+      <div className="max-w-7xl mx-auto px-6 py-12 grid grid-cols-1 md:grid-cols-3 gap-10">
         {/* Left: Brand & Social */}
         <div>
           <motion.h2
             initial={{ opacity: 0, y: -10 }}
             animate={{ opacity: 1, y: 0 }}
-            className="text-2xl font-bold mb-3"
+            className="text-2xl font-bold mb-3 text-white"
           >
-            ShopEase
+            All In One
           </motion.h2>
-          <p className="text-sm mb-4">Bringing comfort and joy to your shopping journey.</p>
-          <div className="flex space-x-3">
-            {socialLinks.map((s, idx) => (
-              <motion.a
-                key={idx}
-                href={s.href}
-                whileHover={{ scale: 1.2 }}
-                className="p-2 rounded-full bg-gray-200/60 hover:bg-gray-300/70"
-              >
-                {s.icon}
-              </motion.a>
-            ))}
-          </div>
+          <p className="text-sm mb-4">Curated Collections for Effortless Living</p>
         </div>
 
-        {/* Middle: Accordions on mobile */}
+        {/* Middle: New Links */}
         <div className="hidden md:block">
-          <h3 className="font-semibold mb-3">Company</h3>
+          <h3 className="font-semibold mb-3 text-white">Collections</h3>
           <ul className="space-y-2">
-            {companyLinks.map((link, idx) => (
-              <li key={idx}>
-                <Link to={link.href} className="hover:underline">
-                  {link.name}
-                </Link>
-              </li>
-            ))}
-          </ul>
-        </div>
-        <div className="hidden md:block">
-          <h3 className="font-semibold mb-3">Support</h3>
-          <ul className="space-y-2">
-            {supportLinks.map((link, idx) => (
-              <li key={idx}>
-                <Link to={link.href} className="hover:underline">
-                  {link.name}
-                </Link>
-              </li>
-            ))}
+            <li><Link to="#" className="hover:underline">New Arrivals</Link></li>
+            <li><Link to="#" className="hover:underline">Seasonal Brands</Link></li>
           </ul>
         </div>
 
+        {/* Right: New Links */}
+        <div className="hidden md:block">
+          <h3 className="font-semibold mb-3 text-white">Discover</h3>
+          <ul className="space-y-2">
+            <li><Link to="#" className="hover:underline">Premium Brands</Link></li>
+            <li><Link to="#" className="hover:underline">Gift Guides</Link></li>
+          </ul>
+        </div>
+        
+        {/* Mobile Accordions */}
         <div className="md:hidden space-y-3">
-          {[{title:"Company", links:companyLinks},{title:"Support", links:supportLinks}].map((sec, i)=>(
-            <Disclosure key={i}>
-              {({ open }) => (
-                <>
-                  <Disclosure.Button className="flex justify-between items-center w-full px-3 py-2 rounded-lg bg-gray-200/60">
-                    <span>{sec.title}</span>
-                    <FiChevronUp className={`${open ? "rotate-180" : ""} transition`} />
-                  </Disclosure.Button>
-                  <Disclosure.Panel className="px-3 pt-2">
-                    <ul className="space-y-2">
-                      {sec.links.map((l, idx) => (
-                        <li key={idx}>
-                          <Link to={l.href} className="hover:underline block py-1">
-                            {l.name}
-                          </Link>
-                        </li>
-                      ))}
-                    </ul>
-                  </Disclosure.Panel>
-                </>
-              )}
-            </Disclosure>
-          ))}
-        </div>
-
-        {/* Right: Newsletter */}
-        <div>
-          <h3 className="font-semibold mb-3">Newsletter</h3>
-          <form onSubmit={handleSubscribe} className="space-y-2 relative">
-            <label htmlFor="email" className="sr-only">Email</label>
-            <input
-              ref={inputRef}
-              id="email"
-              type="email"
-              value={newsletterEmail}
-              onChange={(e) => setNewsletterEmail(e.target.value)}
-              placeholder="Enter your email"
-              className="w-full px-3 py-2 rounded-lg focus:outline-none focus:ring-2 focus:ring-pink-400 bg-gray-100"
-              aria-describedby="newsletter-feedback"
-            />
-            <button
-              type="submit"
-              disabled={newsletterStatus === "loading"}
-              className="w-full py-2 rounded-lg bg-gradient-to-r from-pink-400 to-yellow-400 text-white font-semibold shadow-md"
-            >
-              {newsletterStatus === "loading" ? "Subscribing..." : "Subscribe"}
-            </button>
-            <motion.div
-              initial={{ opacity: 0, scale: 0.9 }}
-              animate={newsletterStatus === "success" ? { opacity: 1, scale: 1 } : {}}
-              className="absolute -top-8 right-0 bg-green-500 text-white px-3 py-1 rounded-lg shadow-lg text-sm"
-              role="status"
-              aria-live="polite"
-            >
-              {newsletterStatus === "success" && "Subscribed!"}
-            </motion.div>
-            {newsletterStatus === "error" && (
-              <div id="newsletter-feedback" className="text-red-600 text-sm">
-                Please enter a valid email.
-              </div>
+          <Disclosure>
+            {({ open }) => (
+              <>
+                <Disclosure.Button className="flex justify-between items-center w-full px-3 py-2 rounded-lg bg-gray-700 text-white">
+                  <span>Collections</span>
+                  <FiChevronUp className={`${open ? "rotate-180" : ""} transition`} />
+                </Disclosure.Button>
+                <Disclosure.Panel className="px-3 pt-2">
+                  <ul className="space-y-2">
+                    <li><Link to="#" className="hover:underline block py-1">New Arrivals</Link></li>
+                    <li><Link to="#" className="hover:underline block py-1">Seasonal Brands</Link></li>
+                  </ul>
+                </Disclosure.Panel>
+              </>
             )}
-          </form>
-
-          <Menu as="div" className="relative inline-block mt-4">
-            <Menu.Button className="px-3 py-2 bg-gray-200/70 rounded-lg focus:outline-none">
-              Language / Currency
-            </Menu.Button>
-            <Transition
-              as={Fragment}
-              enter="transition ease-out duration-100"
-              enterFrom="transform opacity-0 scale-95"
-              enterTo="transform opacity-100 scale-100"
-              leave="transition ease-in duration-75"
-              leaveFrom="transform opacity-100 scale-100"
-              leaveTo="transform opacity-0 scale-95"
-            >
-              <Menu.Items className="absolute mt-2 w-48 rounded-lg shadow-lg bg-white/70 backdrop-blur-sm focus:outline-none z-10">
-                <div className="p-2">
-                  <Menu.Item>
-                    {({ active }) => (
-                      <button className={`block w-full text-left px-2 py-1 rounded ${active ? "bg-gray-100" : ""}`}>
-                        English / USD
-                      </button>
-                    )}
-                  </Menu.Item>
-                  <Menu.Item>
-                    {({ active }) => (
-                      <button className={`block w-full text-left px-2 py-1 rounded ${active ? "bg-gray-100" : ""}`}>
-                        हिन्दी / INR
-                      </button>
-                    )}
-                  </Menu.Item>
-                </div>
-              </Menu.Items>
-            </Transition>
-          </Menu>
+          </Disclosure>
+          <Disclosure>
+            {({ open }) => (
+              <>
+                <Disclosure.Button className="flex justify-between items-center w-full px-3 py-2 rounded-lg bg-gray-700 text-white">
+                  <span>Discover</span>
+                  <FiChevronUp className={`${open ? "rotate-180" : ""} transition`} />
+                </Disclosure.Button>
+                <Disclosure.Panel className="px-3 pt-2">
+                  <ul className="space-y-2">
+                    <li><Link to="#" className="hover:underline block py-1">Premium Brands</Link></li>
+                    <li><Link to="#" className="hover:underline block py-1">Gift Guides</Link></li>
+                  </ul>
+                </Disclosure.Panel>
+              </>
+            )}
+          </Disclosure>
         </div>
       </div>
 
-      <div className="border-t border-gray-300/50 mt-8 py-6 px-6 flex flex-col md:flex-row justify-between items-center space-y-4 md:space-y-0">
-        <p className="text-sm">&copy; {copyrightYear} ShopEase. All rights reserved.</p>
+      <div className="border-t border-gray-700 py-6 px-6 flex flex-col md:flex-row justify-between items-center space-y-4 md:space-y-0">
+        <p className="text-sm">&copy; {copyrightYear} All In One. All rights reserved.</p>
         <div className="flex space-x-3">
           {paymentMethods.map((p, idx) => (
             <motion.div key={idx} whileHover={{ scale: 1.1 }} className="rounded-md overflow-hidden">
@@ -236,7 +155,7 @@ const Footer = () => {
             onClick={backToTop}
             whileHover={{ y: -3 }}
             whileTap={{ scale: 0.95 }}
-            className="px-3 py-1 rounded-lg bg-pink-400 text-white shadow-md text-sm"
+            className="px-3 py-1 rounded-lg bg-purple-500 hover:bg-purple-600 text-white text-sm"
           >
             Back to top
           </motion.button>

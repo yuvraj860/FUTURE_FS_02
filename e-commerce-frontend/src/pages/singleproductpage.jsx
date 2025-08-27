@@ -1,3 +1,5 @@
+// src/pages/singleproductpage.jsx
+
 /* eslint-disable no-unused-vars */
 // src/pages/SingleProductPage.js
 import React, { useState, useEffect } from 'react';
@@ -48,7 +50,7 @@ const SingleProductPage = () => {
   const reviews = [
     {
       id: 1,
-      user: "Alex Johnson",
+      user: "Yuvraj",
       avatar: "/avatar-1.jpg",
       rating: 5,
       date: "2023-05-15",
@@ -56,7 +58,7 @@ const SingleProductPage = () => {
     },
     {
       id: 2,
-      user: "Sarah Williams",
+      user: "Yuvraj",
       avatar: "/avatar-2.jpg",
       rating: 4,
       date: "2023-04-28",
@@ -64,7 +66,7 @@ const SingleProductPage = () => {
     },
     {
       id: 3,
-      user: "Michael Chen",
+      user: "Yuvraj",
       avatar: "/avatar-3.jpg",
       rating: 5,
       date: "2023-04-12",
@@ -210,13 +212,13 @@ try {
   const maxRatingCount = Math.max(...ratingPercentages);
   
   return (
-    <div className="min-h-screen bg-gradient-to-b from-gray-50 to-gray-100">
+    <div className="min-h-screen bg-gray-900">
       <div className="container mx-auto px-4 py-8 max-w-7xl">
         {/* Back Button */}
         <motion.button
           whileHover={{ scale: 1.05 }}
           whileTap={{ scale: 0.95 }}
-          className="flex items-center text-indigo-600 font-medium mb-6"
+          className="flex items-center text-indigo-400 font-medium mb-6"
         >
           <ArrowLeftIcon className="h-4 w-4 mr-2" />
           Back to Products
@@ -231,9 +233,9 @@ try {
               initial={{ opacity: 0 }}
               animate={{ opacity: 1 }}
               transition={{ duration: 0.5 }}
-              className="bg-white rounded-2xl shadow-lg overflow-hidden mb-6"
+              className="bg-gray-800 rounded-lg border border-gray-700 overflow-hidden mb-6"
             >
-              <div className="bg-gray-200 border-2 border-dashed rounded-xl w-full h-96" >
+              <div className="bg-gray-700 border border-gray-600 rounded-lg w-full h-96" >
                 <img src={product.images[selectedImage]} alt="" className='object-cover w-full h-full' />
                 </div>
             </motion.div>
@@ -246,11 +248,11 @@ try {
                   whileHover={{ scale: 1.05 }}
                   whileTap={{ scale: 0.95 }}
                   onClick={() => setSelectedImage(index)}
-                  className={`bg-white rounded-xl shadow-md overflow-hidden border-2 ${
-                    selectedImage === index ? 'border-indigo-600' : 'border-transparent'
+                  className={`bg-gray-800 rounded-lg border-2 ${
+                    selectedImage === index ? 'border-indigo-500' : 'border-transparent'
                   }`}
                 >
-                  <div className="bg-gray-200 border-2 border-dashed rounded-xl w-full h-24" >
+                  <div className="bg-gray-700 border border-gray-600 rounded-lg w-full h-24" >
                     <img src={product.images[index]} alt="" className='object-cover w-full h-full' />
                   </div>
                 </motion.button>
@@ -262,24 +264,24 @@ try {
           <div className="flex flex-col">
             {/* Category and Favorite */}
             <div className="flex justify-between items-start mb-4">
-              <span className="text-indigo-600 font-semibold">{product.category}</span>
+              <span className="text-indigo-400 font-semibold">{product.category}</span>
               <motion.button
                 whileHover={{ scale: 1.1 }}
                 whileTap={{ scale: 0.9 }}
                 onClick={() => setIsFavorite(!isFavorite)}
-                className="p-2 rounded-full hover:bg-red-50"
+                className="p-2 rounded-full hover:bg-gray-800"
               >
                 {isFavorite ? (
                   <HeartSolid className="h-6 w-6 text-red-500" />
                 ) : (
-                  <HeartIcon className="h-6 w-6 text-gray-500" />
+                  <HeartIcon className="h-6 w-6 text-gray-400" />
                 )}
               </motion.button>
             </div>
             
             {/* Title */}
             <motion.h1 
-              className="text-3xl md:text-4xl font-bold text-gray-900 mb-4"
+              className="text-3xl md:text-4xl font-bold text-white mb-4"
               initial={{ y: -20, opacity: 0 }}
               animate={{ y: 0, opacity: 1 }}
               transition={{ duration: 0.4 }}
@@ -296,7 +298,7 @@ try {
                     className={`h-5 w-5 ${
                       i < Math.floor(product.rating) 
                         ? 'text-yellow-400 fill-yellow-400' 
-                        : 'text-gray-300'
+                        : 'text-gray-600'
                     }`}
                   />
                 ))}
@@ -304,8 +306,8 @@ try {
                   console.log(product,product.rating)
                 }
               </div>
-              <span className="text-gray-600">
-                {product.rating} <span className="text-gray-400">({product.reviews} reviews)</span>
+              <span className="text-gray-400">
+                {product.rating} <span className="text-gray-500">({product.reviews} reviews)</span>
               </span>
             </div>
             
@@ -313,7 +315,7 @@ try {
             <div className="mb-8">
               <div className="flex items-baseline">
                 <motion.span 
-                  className="text-3xl font-bold text-gray-900"
+                  className="text-3xl font-bold text-white"
                   initial={{ scale: 0.9, opacity: 0 }}
                   animate={{ scale: 1, opacity: 1 }}
                   transition={{ duration: 0.3 }}
@@ -323,7 +325,7 @@ try {
                 <span className="ml-3 text-xl text-gray-500 line-through">
                   ${product?.price?.toFixed(2)}
                 </span>
-                <span className="ml-4 px-3 py-1 bg-red-100 text-red-800 font-medium rounded-full">
+                <span className="ml-4 px-3 py-1 bg-red-800 text-white font-medium rounded-full">
                   Save {Math.round((1 - product?.discountPrice / product?.price) * 100)}%
                 </span>
               </div>
@@ -331,7 +333,7 @@ try {
             
             {/* Description */}
             <motion.p 
-              className="text-gray-600 mb-8"
+              className="text-gray-400 mb-8"
               initial={{ opacity: 0 }}
               animate={{ opacity: 1 }}
               transition={{ delay: 0.2, duration: 0.5 }}
@@ -349,7 +351,7 @@ try {
                       ? 'bg-yellow-500' 
                       : 'bg-red-500'
                 }`}></span>
-                <span className="text-gray-700 font-medium">
+                <span className="text-gray-300 font-medium">
                   {product.availability === "in-stock"
                     ? `In Stock (${product.stock} available)` 
                     : product.availability === "out-of-stock"
@@ -369,29 +371,29 @@ try {
                   animate={{ opacity: 1, x: 0 }}
                   transition={{ delay: index * 0.1, duration: 0.3 }}
                 >
-                  <div className="w-2 h-2 bg-indigo-600 rounded-full mr-2"></div>
-                  <span className="text-gray-600">{feature}</span>
+                  <div className="w-2 h-2 bg-indigo-500 rounded-full mr-2"></div>
+                  <span className="text-gray-400">{feature}</span>
                 </motion.div>
               ))}
             </div>
             
             {/* Quantity and Add to Cart */}
             <div className="flex flex-wrap items-center gap-4 mb-12">
-              <div className="flex items-center border border-gray-300 rounded-lg">
+              <div className="flex items-center border border-gray-600 rounded-lg bg-gray-800">
                 <motion.button
-                  whileHover={{ backgroundColor: "#f3f4f6" }}
+                  whileHover={{ backgroundColor: "#374151" }}
                   whileTap={{ scale: 0.95 }}
                   onClick={() => handleQuantityChange(-1)}
-                  className="px-4 py-3 text-gray-600 hover:bg-gray-100"
+                  className="px-4 py-3 text-gray-300 hover:bg-gray-700"
                 >
                   -
                 </motion.button>
-                <span className="px-4 py-3 font-medium">{quantity}</span>
+                <span className="px-4 py-3 font-medium text-white">{quantity}</span>
                 <motion.button
-                  whileHover={{ backgroundColor: "#f3f4f6" }}
+                  whileHover={{ backgroundColor: "#374151" }}
                   whileTap={{ scale: 0.95 }}
                   onClick={() => handleQuantityChange(1)}
-                  className="px-4 py-3 text-gray-600 hover:bg-gray-100"
+                  className="px-4 py-3 text-gray-300 hover:bg-gray-700"
                 >
                   +
                 </motion.button>
@@ -401,7 +403,7 @@ try {
                 whileHover={{ scale: 1.02 }}
                 whileTap={{ scale: 0.98 }}
                 onClick={handleAddToCart}
-                className="px-8 py-3 bg-indigo-600 text-white font-medium rounded-lg shadow-lg hover:bg-indigo-700 flex items-center"
+                className="px-8 py-3 bg-indigo-500 text-white font-medium rounded-lg hover:bg-indigo-600 flex items-center"
               >
                 <ShoppingCartIcon className="h-5 w-5 mr-2" />
                 Add to Cart
@@ -413,7 +415,7 @@ try {
                     initial={{ opacity: 0, y: 20 }}
                     animate={{ opacity: 1, y: 0 }}
                     exit={{ opacity: 0, y: 20 }}
-                    className="bg-green-100 text-green-800 px-4 py-2 rounded-lg"
+                    className="bg-green-800 text-green-200 px-4 py-2 rounded-lg"
                   >
                     Added to cart successfully!
                   </motion.div>
@@ -424,7 +426,7 @@ try {
         </div>
         
         {/* Tabs */}
-        <div className="border-b border-gray-200 mb-8">
+        <div className="border-b border-gray-700 mb-8">
           <nav className="flex space-x-8">
             {['description',  'reviews']?.map((tab) => (
               <button
@@ -432,8 +434,8 @@ try {
                 onClick={() => setActiveTab(tab)}
                 className={`py-4 px-1 text-sm font-medium border-b-2 ${
                   activeTab === tab
-                    ? 'border-indigo-600 text-indigo-600'
-                    : 'border-transparent text-gray-500 hover:text-gray-700 hover:border-gray-300'
+                    ? 'border-indigo-500 text-indigo-500'
+                    : 'border-transparent text-gray-400 hover:text-gray-300 hover:border-gray-500'
                 }`}
               >
                 {tab.charAt(0).toUpperCase() + tab.slice(1)}
@@ -450,24 +452,24 @@ try {
               initial={{ opacity: 0 }}
               animate={{ opacity: 1 }}
               transition={{ duration: 0.5 }}
-              className="prose max-w-none"
+              className="prose max-w-none prose-invert"
             >
-              <p className="text-gray-600 mb-6">
+              <p className="text-gray-400 mb-6">
                 {
                     product.description
                 }
               </p>
               
-              <h3 className="text-xl font-semibold text-gray-900 mb-4">Key Features</h3>
+              <h3 className="text-xl font-semibold text-white mb-4">Key Features</h3>
               <ul className="grid grid-cols-2 gap-4 mb-6">
                 {product?.features?.map((feature, index) => (
                   <li key={index} className="flex items-start">
-                    <div className="flex-shrink-0 h-6 w-6 text-indigo-600">
+                    <div className="flex-shrink-0 h-6 w-6 text-indigo-500">
                       <svg xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24" stroke="currentColor">
                         <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M5 13l4 4L19 7" />
                       </svg>
                     </div>
-                    <span className="ml-2 text-gray-600">{feature}</span>
+                    <span className="ml-2 text-gray-400">{feature}</span>
                   </li>
                 ))}
               </ul>
@@ -486,8 +488,8 @@ try {
             >
               {/* Rating Summary */}
               <div className="grid grid-cols-1 md:grid-cols-2 gap-8 mb-12">
-                <div className="bg-white rounded-xl shadow-sm p-6">
-                  <h3 className="text-2xl font-bold text-gray-900 mb-2">
+                <div className="bg-gray-800 rounded-lg border border-gray-700 p-6">
+                  <h3 className="text-2xl font-bold text-white mb-2">
                     {product?.rating?.toFixed(1)} out of 5
                   </h3>
                   <div className="flex items-center mb-4">
@@ -498,12 +500,12 @@ try {
                           className={`h-6 w-6 ${
                             i < Math.floor(product.rating) 
                               ? 'text-yellow-400 fill-yellow-400' 
-                              : 'text-gray-300'
+                              : 'text-gray-600'
                           }`}
                         />
                       ))}
                     </div>
-                    <span className="text-gray-600">{allReviews?.length} reviews</span>
+                    <span className="text-gray-400">{allReviews?.length} reviews</span>
                   </div>
                   
                   {/* Rating Breakdown */}
@@ -514,8 +516,8 @@ try {
                         : 0;
                       return (
                         <div key={stars} className="flex items-center">
-                          <div className="w-10 text-sm text-gray-600">{stars} stars</div>
-                          <div className="flex-1 mx-4 h-2 bg-gray-200 rounded-full overflow-hidden">
+                          <div className="w-10 text-sm text-gray-400">{stars} stars</div>
+                          <div className="flex-1 mx-4 h-2 bg-gray-700 rounded-full overflow-hidden">
                             <motion.div 
                               className="h-full bg-yellow-400"
                               initial={{ width: 0 }}
@@ -523,7 +525,7 @@ try {
                               transition={{ duration: 1, delay: index * 0.1 }}
                             ></motion.div>
                           </div>
-                          <div className="w-10 text-right text-sm text-gray-600">
+                          <div className="w-10 text-right text-sm text-gray-400">
                             {Math.round(percentage)}%
                           </div>
                         </div>
@@ -537,12 +539,12 @@ try {
                   <motion.div
                     initial={{ opacity: 0, y: 20 }}
                     animate={{ opacity: 1, y: 0 }}
-                    className="bg-white rounded-xl shadow-sm p-6"
+                    className="bg-gray-800 rounded-lg border border-gray-700 p-6"
                   >
-                    <h3 className="text-lg font-semibold text-gray-900 mb-4">Write a Review</h3>
+                    <h3 className="text-lg font-semibold text-white mb-4">Write a Review</h3>
                     <form onSubmit={handleReviewSubmit}>
                       <div className="mb-4">
-                        <label className="block text-sm font-medium text-gray-700 mb-2">
+                        <label className="block text-sm font-medium text-gray-300 mb-2">
                           Your Rating
                         </label>
                         <div className="flex">
@@ -551,13 +553,13 @@ try {
                               key={star}
                               type="button"
                               onClick={() => setReviewForm({...reviewForm, rating: star})}
-                              className="text-gray-300 focus:outline-none"
+                              className="text-gray-600 focus:outline-none"
                             >
                               <StarIcon
                                 className={`h-8 w-8 ${
                                   star <= reviewForm?.rating 
                                     ? 'text-yellow-400 fill-yellow-400' 
-                                    : 'text-gray-300'
+                                    : 'text-gray-600'
                                 }`}
                               />
                             </button>
@@ -566,7 +568,7 @@ try {
                       </div>
                       
                       <div className="mb-4">
-                        <label htmlFor="comment" className="block text-sm font-medium text-gray-700 mb-2">
+                        <label htmlFor="comment" className="block text-sm font-medium text-gray-300 mb-2">
                           Your Review
                         </label>
                         <textarea
@@ -574,7 +576,7 @@ try {
                           rows="4"
                           value={reviewForm?.comment}
                           onChange={(e) => setReviewForm({...reviewForm, comment: e.target.value})}
-                          className="w-full px-3 py-2 border border-gray-300 rounded-lg focus:ring-indigo-500 focus:border-indigo-500"
+                          className="w-full px-3 py-2 border border-gray-600 rounded-lg bg-gray-700 text-white focus:ring-indigo-500 focus:border-indigo-500"
                           placeholder="Share your experience with this product..."
                         ></textarea>
                       </div>
@@ -584,7 +586,7 @@ try {
                           whileHover={{ scale: 1.02 }}
                           whileTap={{ scale: 0.98 }}
                           type="submit"
-                          className="px-6 py-2 bg-indigo-600 text-white font-medium rounded-lg"
+                          className="px-6 py-2 bg-indigo-500 text-white font-medium rounded-lg hover:bg-indigo-600"
                         >
                           Submit Review
                         </motion.button>
@@ -593,7 +595,7 @@ try {
                           whileTap={{ scale: 0.98 }}
                           type="button"
                           onClick={() => setShowReviewForm(false)}
-                          className="px-6 py-2 bg-gray-100 text-gray-700 font-medium rounded-lg"
+                          className="px-6 py-2 bg-gray-700 text-gray-300 font-medium rounded-lg hover:bg-gray-600"
                         >
                           Cancel
                         </motion.button>
@@ -601,18 +603,18 @@ try {
                     </form>
                   </motion.div>
                 ) : (
-                  <div className="bg-indigo-50 rounded-xl p-6 flex flex-col justify-center items-center text-center">
-                    <h3 className="text-lg font-semibold text-indigo-800 mb-2">
+                  <div className="bg-indigo-900 rounded-lg p-6 flex flex-col justify-center items-center text-center border border-indigo-700">
+                    <h3 className="text-lg font-semibold text-indigo-200 mb-2">
                       Share your experience
                     </h3>
-                    <p className="text-indigo-700 mb-4">
+                    <p className="text-indigo-300 mb-4">
                       Help others by sharing your thoughts about this product
                     </p>
                     <motion.button
                       whileHover={{ scale: 1.05 }}
                       whileTap={{ scale: 0.95 }}
                       onClick={() => setShowReviewForm(true)}
-                      className="px-6 py-2 bg-indigo-600 text-white font-medium rounded-lg"
+                      className="px-6 py-2 bg-indigo-500 text-white font-medium rounded-lg hover:bg-indigo-600"
                     >
                       Write a Review
                     </motion.button>
@@ -622,7 +624,7 @@ try {
               
               {/* Reviews List */}
               <div>
-                <h3 className="text-xl font-semibold text-gray-900 mb-6">Customer Reviews</h3>
+                <h3 className="text-xl font-semibold text-white mb-6">Customer Reviews</h3>
                 <div className="space-y-8">
                   {allReviews?.map((review, index) => (
                     <motion.div
@@ -630,13 +632,13 @@ try {
                       initial={{ opacity: 0, y: 20 }}
                       animate={{ opacity: 1, y: 0 }}
                       transition={{ delay: index * 0.1 }}
-                      className="bg-white rounded-xl shadow-sm p-6"
+                      className="bg-gray-800 rounded-lg border border-gray-700 p-6"
                     >
                       <div className="flex items-start">
-                        <div className="bg-gray-200 border-2 border-dashed rounded-xl w-12 h-12" />
+                        <div className="bg-gray-700 border border-gray-600 rounded-lg w-12 h-12" />
                         <div className="ml-4 flex-1">
                           <div className="flex justify-between">
-                            <h4 className="font-medium text-gray-900">{review.user}</h4>
+                            <h4 className="font-medium text-white">{review.user}</h4>
                             <span className="text-sm text-gray-500">{review.date}</span>
                           </div>
                           <div className="flex mt-1 mb-3">
@@ -646,12 +648,12 @@ try {
                                 className={`h-5 w-5 ${
                                   i < review.rating 
                                     ? 'text-yellow-400 fill-yellow-400' 
-                                    : 'text-gray-300'
+                                    : 'text-gray-600'
                                 }`}
                               />
                             ))}
                           </div>
-                          <p className="text-gray-600">{review?.comment}</p>
+                          <p className="text-gray-400">{review?.comment}</p>
                         </div>
                       </div>
                     </motion.div>
